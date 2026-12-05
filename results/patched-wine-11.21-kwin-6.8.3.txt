@@ -1,0 +1,29 @@
+winex11 popup management reproducer
+runtime: 11.21
+
+case A: WS_POPUP|WS_SYSMENU, WS_EX_TOOLWINDOW
+         style 0x94080000 ex_style 0x00000080 visible yes
+         requested x=-13: at map x=-13 (kept), after SetWindowPos x=-13 (kept)
+         native Windows: stays at x=-13
+
+case B: WS_POPUP|WS_SYSMENU, WS_EX_LAYERED
+         style 0x94080000 ex_style 0x00080000 visible yes
+         requested x=-13: at map x=-13 (kept), after SetWindowPos x=-13 (kept)
+         native Windows: stays at x=-13
+
+case C: WS_POPUP, WS_EX_TOOLWINDOW (control: never managed)
+         style 0x94000000 ex_style 0x00000080 visible yes
+         requested x=-13: at map x=-13 (kept), after SetWindowPos x=-13 (kept)
+         native Windows: stays at x=-13
+
+case D: WS_POPUP|WS_SYSMENU, no ex-style (still managed)
+         style 0x94080000 ex_style 0x00000000 visible yes
+         requested x=-13: at map x=0 (moved), after SetWindowPos x=0 (moved)
+         native Windows: stays at x=-13
+
+case E: WS_POPUP|WS_SYSMENU|WS_MINIMIZEBOX, WS_EX_TOOLWINDOW|WS_EX_TOPMOST
+         style 0x940a0000 ex_style 0x00000088 visible yes
+         requested x=-13: at map x=-13 (kept), after SetWindowPos x=-13 (kept)
+         native Windows: stays at x=-13
+
+1 of 5 popup(s) were moved away from x=-13 by the window manager
